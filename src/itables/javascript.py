@@ -329,11 +329,13 @@ def _table_header(
         thead = thead + f"<tr>{formatted_dtypes}</tr>"
 
     header = "<thead>{}</thead>".format(
-        _flat_header(df, show_index) if column_filters == "header" else thead
+        _flat_header(df, show_index, escape_html)
+        if column_filters == "header"
+        else thead
     )
 
     if column_filters == "footer":
-        footer = "<tfoot>{}</tfoot>".format(_flat_header(df, show_index))
+        footer = "<tfoot>{}</tfoot>".format(_flat_header(df, show_index, escape_html))
     elif footer:
         footer = "<tfoot>{}</tfoot>".format(_tfoot_from_thead(thead))
     else:
@@ -342,15 +344,19 @@ def _table_header(
     return f"<table>{header}{footer}</table>"
 
 
-def _flat_header(df, show_index):
+def _flat_header(df, show_index, escape_html):
     """When column filters are shown, we need to remove any column multiindex"""
+
+    def escape(value):
+        return escape_html_chars(str(value)) if escape_html else value
+
     header = ""
     if show_index:
         for index in df.index.names:
-            header += "<th>{}</th>".format(index)
+            header += "<th>{}</th>".format(escape(index))
 
     for column in df.columns:
-        header += "<th>{}</th>".format(column)
+        header += "<th>{}</th>".format(escape(column))
 
     return header
 
