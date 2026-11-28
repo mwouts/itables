@@ -9,9 +9,10 @@
   },
   "remoteUser": "vscode",
   "mounts": [
-    "source=${devcontainerId}-pixi,target=${containerWorkspaceFolder}/.pixi,type=volume"
+    "source=${devcontainerId}-pixi,target=${containerWorkspaceFolder}/.pixi,type=volume",
+    "source=${devcontainerId}-codex,target=/home/vscode/.codex,type=volume"
   ],
-  "postCreateCommand": "sudo chown vscode:vscode .pixi && pixi install --locked && pixi run pre-commit install && pixi run python -m ipykernel install --name itables --user",
+  "postCreateCommand": "sudo chown vscode:vscode /home/vscode/.codex .pixi && pixi install --locked && pixi run pre-commit install && pixi run python -m ipykernel install --name itables --user",
   "waitFor": "postCreateCommand",
   "remoteEnv": {
     "PATH": "${containerWorkspaceFolder}/.pixi/envs/default/bin:${containerEnv:PATH}"
