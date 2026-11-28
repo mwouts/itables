@@ -3,7 +3,7 @@ on:
   push:
     paths-ignore:
       - 'CHANGELOG.md'
-    branches: [main]
+    branches: [main, 'release/**']
   pull_request:
     branches: [main]
   schedule:
