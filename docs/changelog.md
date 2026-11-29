@@ -6,7 +6,7 @@ ITables ChangeLog
 
 **Fixed**
 - Column labels and displayed index names now respect `allow_html` when column filters appear in the header or footer. Thanks to [Aleksandr Kovalko](https://github.com/gistrec) for reporting this issue.
-- Valid DataTables callbacks, including `headerCallback`, `footerCallback`, and `rowCallback`, are now documented and typed as `JavascriptFunction` options, avoiding undocumented-option warnings. The options guide includes a callback example and links to the DataTables reference ([#641](https://github.com/mwouts/itables/issues/641)).
+- DataTables callbacks such as `headerCallback` are now typed as `JavascriptFunction` options, avoiding undocumented-option warnings ([#641](https://github.com/mwouts/itables/issues/641)).
 
 
 2.9.1 (2026-07-22)
