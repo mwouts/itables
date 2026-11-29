@@ -207,7 +207,7 @@ jobs:
   pytest-pixi-updated:
     # This job re-tests against updated pixi/conda-forge dependencies. It overlaps
     # with the weekly `schedule` trigger, so skip it on PRs to keep them faster.
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' || github.event.pull_request.number == 652
     runs-on: ubuntu-latest
     permissions:
       contents: read
