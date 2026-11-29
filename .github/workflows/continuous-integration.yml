@@ -228,7 +228,10 @@ jobs:
           cache: true
 
       - name: Update pixi environment
-        run: pixi update
+        run: |
+          # Temporarily keep this job on Python 3.14 while investigating the Python 3.15 segfault.
+          sed -i '/^\[tool\.pixi\.dependencies\]$/a python = "3.14.*"' pyproject.toml
+          pixi update
 
       - name: Install a Jupyter Kernel
         run: pixi run python -m ipykernel install --name itables --user
