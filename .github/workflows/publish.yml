@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Pixi
-        uses: prefix-dev/setup-pixi@a09b6247153796b190642a2b53fac4241043cf6f # v0.10.0
+        uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
           pixi-version: latest
           locked: false
@@ -31,4 +31,4 @@ jobs:
           # hatchling.plugin.exceptions.UnknownPluginError: Unknown build hook: jupyter-builder
           pixi run -e build hatch build
       - name: Publish
-        uses: pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b # v1.14.0
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
