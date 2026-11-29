@@ -22,14 +22,17 @@ def test_html_in_table_header(allow_html, df=pd.DataFrame({"<b>B</b>": [1]})):
 )
 @pytest.mark.parametrize("allow_html", [True, False])
 def test_html_in_table_header_with_column_filters(allow_html, column_filters, section):
+    assert pd is not None
     df = pd.DataFrame(
         [[1]],
         columns=pd.MultiIndex.from_tuples([("A & B", "<b>Column</b>")]),
         index=pd.Index([0], name="<i>Index</i>"),
     )
-    html = get_itable_arguments(
+    args = get_itable_arguments(
         df, allow_html=allow_html, column_filters=column_filters, showIndex=True
-    )["table_html"]
+    )
+    assert "table_html" in args
+    html = args["table_html"]
     filter_row = html.split(f"<{section}>", 1)[1].split(f"</{section}>", 1)[0]
 
     if allow_html:
