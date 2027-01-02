@@ -76,6 +76,19 @@ def test_page_length_option_is_respected():
     assert _row_count(to_markdown_table(df, lengthMenu=[5, 10, 25])) == 5
 
 
+@pytest.mark.parametrize("options", [{"pageLength": -1}, {"lengthMenu": [-1, 10]}])
+def test_all_rows_page_length_is_respected(options):
+    df = get_dict_of_test_dfs()["int_float_str"].head(20)
+
+    preview = to_markdown_table(df, **options)
+    assert _row_count(preview) == 20
+    assert "not shown" not in preview
+
+    downsampled = to_markdown_table(df, maxRows=5, **options)
+    assert _row_count(downsampled) == 5
+    assert "15 more rows not shown" in downsampled
+
+
 def test_paging_false_shows_all_rows():
     df = get_dict_of_test_dfs()["int_float_str"].head(20)
 

@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 import pytest
 
-from itables import to_html_datatable
+from itables import to_html_datatable, to_html_static_preview, to_markdown_table
 
 try:
     from itables.sample_pandas_dfs import (
@@ -75,3 +75,20 @@ def test_static_preview_fallback_includes_the_trust_hint(df):
         "🔒</span>"
         "</noscript>"
     ) in thead
+
+
+@pytest.mark.parametrize(
+    "length_menu",
+    [[{"label": "Five", "value": 5}, 10], [5, 10], [[5, 10], ["Five", "Ten"]]],
+)
+def test_labeled_page_length_menu_matches_numeric_menu(length_menu):
+    df = get_dict_of_test_dfs()["int_float_str"].head(12)
+    html = to_html_datatable(df, lengthMenu=length_menu, connected=True)
+    assert '"lengthMenu"' in html
+    preview = to_html_static_preview(df, lengthMenu=length_menu)
+    body = preview.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    assert body.count("<tr><td") == 5
+    assert "7 more rows not shown" in preview
+    markdown = to_markdown_table(df, lengthMenu=length_menu)
+    assert sum(1 for line in markdown.splitlines() if line.startswith("| ")) - 2 == 5
+    assert "7 more rows not shown" in markdown
