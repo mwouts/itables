@@ -30,6 +30,19 @@ def test_page_length_option_is_respected():
     assert _row_count(to_html_static_preview(df, lengthMenu=[5, 10, 25])) == 5
 
 
+@pytest.mark.parametrize("options", [{"pageLength": -1}, {"lengthMenu": [-1, 10]}])
+def test_all_rows_page_length_is_respected(options):
+    df = get_dict_of_test_dfs()["int_float_str"].head(20)
+
+    preview = to_html_static_preview(df, **options)
+    assert _row_count(preview) == 20
+    assert "not shown" not in preview
+
+    downsampled = to_html_static_preview(df, maxRows=5, **options)
+    assert _row_count(downsampled) == 5
+    assert "15 more rows not shown" in downsampled
+
+
 def test_paging_false_shows_all_rows():
     df = get_dict_of_test_dfs()["int_float_str"].head(20)
 
@@ -221,3 +234,11 @@ def test_styler_own_caption_is_rescued_into_a_row():
     html = to_html_static_preview(styler, allow_html=True)
     assert "<caption" not in html
     assert "Styler caption" in _tfoot(html)
+
+
+def test_labeled_all_rows_menu_shows_all_rows():
+    df = get_dict_of_test_dfs()["int_float_str"].head(20)
+    menu = [{"label": "All", "value": -1}, 10]
+    html = to_html_static_preview(df, lengthMenu=menu)
+    assert _row_count(html) == 20
+    assert "not shown" not in html

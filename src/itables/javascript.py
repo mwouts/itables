@@ -539,10 +539,14 @@ def _rows_per_page(dt_args: Mapping[str, Any]) -> Optional[int]:
         return None
 
     page_length = dt_args.get("pageLength")
+    if page_length == -1:
+        return None
     if isinstance(page_length, (int, float)) and page_length > 0:
         return int(page_length)
 
     min_rows = _min_rows(dt_args)
+    if min_rows == -1:
+        return None
     return int(min_rows) if isinstance(min_rows, (int, float)) else 10
 
 
@@ -1687,6 +1691,8 @@ def _min_rows(kwargs):
 
     if isinstance(min_rows, (int, float)):
         return min_rows
+    if isinstance(min_rows, Mapping):
+        return min_rows["value"]
 
     return min_rows[0]
 
